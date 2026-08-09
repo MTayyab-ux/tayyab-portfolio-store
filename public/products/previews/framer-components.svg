@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">Framer components preview</title>
+  <desc id="desc">Dark interface component cards with purple controls and motion panels.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d0219"/><stop offset="1" stop-color="#352842"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d28d9"/><stop offset="1" stop-color="#c084fc"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="850" fill="url(#bg)"/>
+  <circle cx="780" cy="320" r="260" fill="#a855f7" opacity=".12"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(70 90)">
+      <rect width="350" height="230" rx="20" fill="#1b0c26" stroke="#fff" stroke-opacity=".1"/>
+      <rect x="28" y="28" width="105" height="16" rx="8" fill="#fff" opacity=".75"/>
+      <rect x="28" y="62" width="220" height="10" rx="5" fill="#fff" opacity=".2"/>
+      <rect x="28" y="85" width="180" height="10" rx="5" fill="#fff" opacity=".14"/>
+      <rect x="28" y="150" width="130" height="48" rx="12" fill="url(#accent)"/>
+      <rect x="178" y="150" width="130" height="48" rx="12" fill="#fff" opacity=".08"/>
+    </g>
+    <g transform="translate(455 70)">
+      <rect width="310" height="300" rx="24" fill="#21102c" stroke="#a855f7" stroke-opacity=".28"/>
+      <circle cx="155" cy="118" r="70" fill="none" stroke="#a855f7" stroke-width="18"/>
+      <path d="m112 145 43-92 43 92-43 48Z" fill="#d8b4fe"/>
+      <rect x="65" y="230" width="180" height="14" rx="7" fill="#fff" opacity=".35"/>
+      <rect x="98" y="260" width="114" height="10" rx="5" fill="#fff" opacity=".16"/>
+    </g>
+    <g transform="translate(805 105)">
+      <rect width="325" height="205" rx="22" fill="#180923" stroke="#fff" stroke-opacity=".1"/>
+      <rect x="25" y="26" width="275" height="55" rx="14" fill="#fff" opacity=".06"/>
+      <circle cx="55" cy="53" r="12" fill="#a855f7"/>
+      <rect x="82" y="45" width="108" height="11" rx="5" fill="#fff" opacity=".55"/>
+      <rect x="82" y="63" width="76" height="8" rx="4" fill="#fff" opacity=".18"/>
+      <rect x="25" y="103" width="275" height="76" rx="14" fill="url(#accent)" opacity=".85"/>
+    </g>
+    <g transform="translate(120 390)">
+      <rect width="480" height="320" rx="24" fill="#190a24" stroke="#fff" stroke-opacity=".1"/>
+      <text x="34" y="55" fill="#fff" font-family="Arial,sans-serif" font-size="22" font-weight="700">Motion controls</text>
+      <path d="M40 200c65-110 125 70 190-25s120 60 205-70" fill="none" stroke="#a855f7" stroke-width="8"/>
+      <circle cx="40" cy="200" r="10" fill="#d8b4fe"/><circle cx="230" cy="175" r="10" fill="#d8b4fe"/><circle cx="435" cy="105" r="10" fill="#d8b4fe"/>
+      <rect x="34" y="260" width="120" height="32" rx="10" fill="#fff" opacity=".08"/><rect x="170" y="260" width="120" height="32" rx="10" fill="#fff" opacity=".08"/>
+    </g>
+    <g transform="translate(640 405)">
+      <rect width="460" height="280" rx="24" fill="#21102c" stroke="#a855f7" stroke-opacity=".2"/>
+      <rect x="30" y="30" width="400" height="82" rx="18" fill="#130321"/>
+      <circle cx="72" cy="71" r="20" fill="url(#accent)"/>
+      <rect x="112" y="56" width="160" height="13" rx="6" fill="#fff" opacity=".65"/><rect x="112" y="80" width="110" height="9" rx="4" fill="#fff" opacity=".18"/>
+      <rect x="30" y="138" width="190" height="112" rx="18" fill="#fff" opacity=".06"/><rect x="240" y="138" width="190" height="112" rx="18" fill="url(#accent)" opacity=".45"/>
+    </g>
+  </g>
+</svg>

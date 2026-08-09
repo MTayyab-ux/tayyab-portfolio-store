@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Creator campaign PSD placeholder</title>
+  <desc id="desc">Dark creator campaign poster with purple modular forms.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#352842"/><stop offset="1" stop-color="#0d0219"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8b4fe"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".78" numOctaves="4"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .2 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="70" y="210" width="260" height="350" fill="url(#card)" transform="rotate(-8 200 385)"/>
+  <rect x="310" y="300" width="350" height="430" fill="#f8efe0" transform="rotate(7 485 515)"/>
+  <circle cx="490" cy="500" r="135" fill="#130321"/>
+  <path d="m390 555 100-210 100 210-100 110Z" fill="#a855f7"/>
+  <text x="52" y="105" fill="#c084fc" font-family="Arial, sans-serif" font-size="24" letter-spacing="7">CREATOR TOOLKIT / 06</text>
+  <text x="50" y="825" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="93" letter-spacing="-6">CREATE</text>
+  <text x="50" y="910" fill="#a855f7" font-family="Arial Black, Arial, sans-serif" font-size="93" letter-spacing="-6">LOUDER.</text>
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".36"/>
+</svg>

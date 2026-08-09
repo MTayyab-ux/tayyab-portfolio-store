@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Analog future PSD placeholder</title>
+  <desc id="desc">Dark retro technology poster with purple light.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0d0219"/><stop offset="1" stop-color="#352842"/></linearGradient>
+    <radialGradient id="screen"><stop stop-color="#f3e8ff"/><stop offset=".35" stop-color="#a855f7"/><stop offset="1" stop-color="#14051e"/></radialGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".85" numOctaves="3"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .2 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <path d="M0 140h800M0 860h800" stroke="#a855f7" stroke-width="4" opacity=".5"/>
+  <rect x="110" y="245" width="580" height="430" rx="24" fill="#17111b" stroke="#a994b7" stroke-width="12"/>
+  <rect x="170" y="305" width="360" height="285" rx="80" fill="url(#screen)"/>
+  <circle cx="605" cy="350" r="38" fill="#a855f7"/><circle cx="605" cy="460" r="38" fill="#e9d5ff"/>
+  <path d="M270 675 205 850M530 675l65 175" stroke="#a994b7" stroke-width="28"/>
+  <text x="52" y="105" fill="#fff" font-family="Arial, sans-serif" font-size="25" letter-spacing="8">CREATIVE TRANSMISSION</text>
+  <text x="52" y="800" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="93" letter-spacing="-6">ANALOG</text>
+  <text x="52" y="890" fill="#a855f7" font-family="Arial Black, Arial, sans-serif" font-size="93" letter-spacing="-6">FUTURE</text>
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".36"/>
+</svg>

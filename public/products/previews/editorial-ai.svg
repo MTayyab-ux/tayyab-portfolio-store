@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Editorial AI PSD placeholder</title>
+  <desc id="desc">Gold and purple editorial poster with layered abstract shapes.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#241330"/><stop offset=".55" stop-color="#6d28d9"/><stop offset="1" stop-color="#0d0219"/></linearGradient>
+    <radialGradient id="orb"><stop stop-color="#e9d5ff"/><stop offset=".45" stop-color="#a855f7"/><stop offset="1" stop-color="#352842"/></radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .16 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <path d="M0 720 800 380v310L0 970Z" fill="#f5d48a" opacity=".76"/>
+  <circle cx="410" cy="470" r="240" fill="url(#orb)"/>
+  <circle cx="410" cy="470" r="155" fill="#100218"/>
+  <path d="m310 510 100-230 100 230-100 170Z" fill="#c084fc" opacity=".7"/>
+  <text x="54" y="95" fill="#f8fafc" font-family="Arial, sans-serif" font-size="27" letter-spacing="7">EDITABLE PSD / 01</text>
+  <text x="52" y="210" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="116" letter-spacing="-7">EDIT</text>
+  <text x="52" y="316" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="116" letter-spacing="-7">FASTER</text>
+  <text x="55" y="905" fill="#130321" font-family="Arial Black, Arial, sans-serif" font-size="48">CREATOR SERIES</text>
+  <rect width="800" height="1000" filter="url(#noise)" opacity=".35"/>
+</svg>

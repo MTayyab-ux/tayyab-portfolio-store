@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Kinetic type PSD placeholder</title>
+  <desc id="desc">Warm editorial typography poster with purple accents.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c071"/><stop offset=".48" stop-color="#d77b3f"/><stop offset="1" stop-color="#352842"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".72" numOctaves="4"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .2 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <path d="M90 105h620v790H90z" fill="none" stroke="#130321" stroke-width="5"/>
+  <circle cx="400" cy="515" r="225" fill="#130321"/>
+  <circle cx="400" cy="515" r="172" fill="#a855f7"/>
+  <path d="M255 650 400 285l145 365-145-75Z" fill="#f6d38b"/>
+  <text x="120" y="170" fill="#130321" font-family="Arial, sans-serif" font-size="23" letter-spacing="6">POSTER DESIGN SYSTEM</text>
+  <text x="105" y="290" fill="#130321" font-family="Arial Black, Arial, sans-serif" font-size="104" letter-spacing="-5">KINETIC</text>
+  <text x="130" y="810" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="92" letter-spacing="-4">TYPE</text>
+  <text x="132" y="850" fill="#fff" font-family="Arial, sans-serif" font-size="22" letter-spacing="6">MOVE THE MESSAGE</text>
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".38"/>
+</svg>

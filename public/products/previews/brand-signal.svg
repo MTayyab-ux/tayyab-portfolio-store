@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Brand signal PSD placeholder</title>
+  <desc id="desc">Purple and cream brand launch poster with layered signal graphics.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7e9d0"/><stop offset=".48" stop-color="#c084fc"/><stop offset="1" stop-color="#352842"/></linearGradient>
+    <filter id="grain"><feTurbulence baseFrequency=".8" numOctaves="3"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .2 0"/></filter>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <circle cx="415" cy="490" r="290" fill="#130321"/>
+  <circle cx="415" cy="490" r="210" fill="none" stroke="#a855f7" stroke-width="48"/>
+  <circle cx="415" cy="490" r="118" fill="#f7e9d0"/>
+  <path d="M0 690 800 410v280L0 945Z" fill="#a855f7" opacity=".82"/>
+  <text x="55" y="100" fill="#130321" font-family="Arial, sans-serif" font-size="25" letter-spacing="7">IDENTITY / LAUNCH / PSD</text>
+  <text x="48" y="235" fill="#130321" font-family="Arial Black, Arial, sans-serif" font-size="108" letter-spacing="-7">BRAND</text>
+  <text x="48" y="335" fill="#fff" font-family="Arial Black, Arial, sans-serif" font-size="108" letter-spacing="-7">SIGNAL</text>
+  <text x="55" y="900" fill="#130321" font-family="Arial Black, Arial, sans-serif" font-size="46">MAKE IT RECOGNIZABLE</text>
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".35"/>
+</svg>

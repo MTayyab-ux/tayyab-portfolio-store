@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, } from 'framer-motion';
-import { Smile, Star, AtSign, X } from 'lucide-react';
+import { Smile, Star, AtSign, ShoppingBag, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -42,6 +42,18 @@ const Navbar = () => {
 
     useEffect(() => {
         const handleScroll = () => {
+            if (pathname.startsWith('/products')) {
+                const darkProductSurface = Array.from(
+                    document.querySelectorAll<HTMLElement>('[data-navbar-theme="dark"]')
+                ).some((section) => {
+                    const rect = section.getBoundingClientRect();
+                    return rect.top <= 32 && rect.bottom >= 32;
+                });
+
+                setIsWhiteTheme(darkProductSurface);
+                return;
+            }
+
             if (pathname === '/projects/notes-flow') {
                 setIsWhiteTheme(true);
                 return;
@@ -95,11 +107,13 @@ const Navbar = () => {
         };
 
         window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleScroll, { passive: true });
         handleScroll();
         const timer = setTimeout(handleScroll, 100);
 
         return () => {
             window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleScroll);
             clearTimeout(timer);
         };
     }, [pathname]);
@@ -107,6 +121,7 @@ const Navbar = () => {
     const menuItems = [
         { icon: <Smile size={28} strokeWidth={1.5} />, label: 'About', href: '/#about' },
         { icon: <Star size={28} strokeWidth={1.5} />, label: 'Work', href: '/#projects' },
+        { icon: <ShoppingBag size={28} strokeWidth={1.5} />, label: 'Products', href: '/products' },
         { icon: <AtSign size={28} strokeWidth={1.5} />, label: 'Contact', href: '/#contact' },
     ];
 
@@ -231,5 +246,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
-
