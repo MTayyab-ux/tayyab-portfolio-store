@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProductDetailPage from '../components/ProductDetailPage';
 import { getProductBySlug, getProductSlugs } from '../data/products';
+import { resolveProductWithGallery } from '../data/gallery-manifest';
 
 type ProductRouteProps = {
   params: Promise<{ slug: string }>;
@@ -32,5 +33,5 @@ export default async function ProductRoutePage({ params }: ProductRouteProps) {
     notFound();
   }
 
-  return <ProductDetailPage product={product} />;
+  return <ProductDetailPage product={resolveProductWithGallery(product)} />;
 }

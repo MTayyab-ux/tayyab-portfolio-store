@@ -20,10 +20,10 @@ import {
   TimerReset,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
-import type { PsdProduct } from '../types';
+import type { PsdProductWithGallery } from '../types';
 
 type ProductDetailPageProps = {
-  product: PsdProduct;
+  product: PsdProductWithGallery;
 };
 
 const entrance = {
@@ -58,7 +58,7 @@ const productBenefits = [
 
 const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
   const [activeImage, setActiveImage] = useState(0);
-  const gallery = product.galleryImages.length > 0 ? product.galleryImages : [product.previewImage];
+  const gallery = product.galleryImages;
 
   const showPreviousImage = () => {
     setActiveImage((current) => (current === 0 ? gallery.length - 1 : current - 1));
@@ -106,7 +106,10 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
               transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               className="min-w-0 lg:sticky lg:top-24"
             >
-              <div className="relative mx-auto aspect-[4/5] max-h-[790px] overflow-hidden bg-[#130321] shadow-[0_32px_75px_-45px_rgba(13,2,25,0.65)]">
+              <div
+                className="relative mx-auto aspect-[4/5] max-h-[790px] overflow-hidden bg-[#130321] shadow-[0_32px_75px_-45px_rgba(13,2,25,0.65)]"
+                aria-live="polite"
+              >
                 <Image
                   key={gallery[activeImage]}
                   src={gallery[activeImage]}
@@ -117,6 +120,12 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                   className="object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
+
+                {gallery.length > 1 && (
+                  <span className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-[#130321]/75 px-3 py-1.5 text-xs font-medium tabular-nums text-white backdrop-blur-md">
+                    {activeImage + 1} / {gallery.length}
+                  </span>
+                )}
 
                 {gallery.length > 1 && (
                   <>
@@ -140,7 +149,10 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                 )}
               </div>
 
-              <div className="mt-4 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:#A855F7_transparent]">
+              <div
+                aria-label={`${product.title} preview gallery`}
+                className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-3 [scrollbar-width:thin] [scrollbar-color:#A855F7_transparent]"
+              >
                 {gallery.map((image, index) => (
                   <button
                     key={`${image}-${index}`}
@@ -148,11 +160,11 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                     onClick={() => setActiveImage(index)}
                     aria-label={`Show preview ${index + 1}`}
                     aria-current={activeImage === index}
-                    className={`relative aspect-[4/5] w-20 shrink-0 overflow-hidden border-2 bg-[#130321] transition-colors md:w-24 ${
+                    className={`relative aspect-[4/5] w-20 shrink-0 snap-start overflow-hidden border-2 bg-[#130321] transition-colors md:w-24 ${
                       activeImage === index ? 'border-[#A855F7]' : 'border-transparent hover:border-[#A855F7]/35'
                     }`}
                   >
-                    <Image src={image} alt="" fill sizes="96px" className="object-cover" />
+                    <Image src={image} alt="" fill sizes="96px" loading="lazy" className="object-cover" />
                   </button>
                 ))}
               </div>
