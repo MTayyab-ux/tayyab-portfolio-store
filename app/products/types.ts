@@ -1,9 +1,31 @@
+export type PsdGalleryConfig = {
+  folder: string;
+  coverFilename: string;
+};
+
+export type PsdCategory =
+  | 'Design Education'
+  | 'Resources & Tools'
+  | 'AI & Prompts'
+  | 'Creator Content';
+
+export type PsdCategoryFilter = 'all' | PsdCategory;
+
+export type PsdCategoryOption = {
+  id: PsdCategoryFilter;
+  label: string;
+};
+
+export type PsdPublicationStatus = 'published' | 'draft';
+
 export type PsdProduct = {
   title: string;
   slug: string;
   previewImage: string;
-  galleryImages: string[];
-  category: string;
+  gallery: PsdGalleryConfig;
+  category: PsdCategory;
+  visualSeries?: string;
+  publicationStatus: PsdPublicationStatus;
   price: number;
   originalPrice?: number;
   shortDescription: string;
@@ -20,6 +42,10 @@ export type PsdProduct = {
   includedFeatures: string[];
   purchaseUrl?: string;
   checkoutId?: string;
+};
+
+export type PsdProductWithGallery = PsdProduct & {
+  galleryImages: string[];
 };
 
 export type PsdCollectionBundle = {
