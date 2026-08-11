@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { ArrowRight, ShoppingBag } from 'lucide-react';
+import { completePsdCollection } from '../data/products';
 
 const StoreFinalCta = () => {
   return (
@@ -20,9 +21,9 @@ const StoreFinalCta = () => {
             <ShoppingBag className="h-5 w-5" strokeWidth={1.7} />
           </span>
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Ready to shape your next visual?</h2>
+            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Ready to build better carousel content?</h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/55 md:text-base">
-              Choose one focused PSD or explore the discounted collection of every design currently available.
+              Explore all {completePsdCollection.productCount} PSD designs, then get the current collection in one focused bundle.
             </p>
           </div>
         </div>
@@ -34,16 +35,16 @@ const StoreFinalCta = () => {
             whileTap={{ scale: 0.98 }}
             className="group inline-flex min-h-12 items-center justify-center gap-3 bg-[#A855F7] px-6 py-3 text-sm font-medium text-white shadow-[0_14px_32px_-18px_rgba(168,85,247,0.9)] md:text-base"
           >
-            Browse PSDs
+            Explore Collection
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </motion.a>
           <motion.a
-            href="#complete-collection"
+            href={`/checkout?bundle=complete-psd-collection`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
             className="group inline-flex min-h-12 items-center justify-center gap-3 bg-white px-6 py-3 text-sm font-medium text-[#130321] md:text-base"
           >
-            View Collection
+            Get Complete Collection
             <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
           </motion.a>
         </div>

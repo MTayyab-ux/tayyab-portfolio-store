@@ -20,6 +20,7 @@ import {
   TimerReset,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import { completePsdCollection } from '../data/products';
 import type { PsdProductWithGallery } from '../types';
 
 type ProductDetailPageProps = {
@@ -59,6 +60,10 @@ const productBenefits = [
 const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
   const [activeImage, setActiveImage] = useState(0);
   const gallery = product.galleryImages;
+  const isInCurrentCollection = product.includedInCollection;
+  const displayedFeatures = isInCurrentCollection
+    ? product.includedFeatures
+    : ['Preview gallery available', 'Editable source readiness under review', 'Not included in the current paid collection'];
 
   const showPreviousImage = () => {
     setActiveImage((current) => (current === 0 ? gallery.length - 1 : current - 1));
@@ -194,13 +199,13 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                   <FileImage className="h-4 w-4 text-[#A855F7]" />
                   {product.fileFormat} file
                 </span>
-                {product.isEditable && (
+                {isInCurrentCollection && product.isEditable && (
                   <span className="inline-flex min-h-10 items-center gap-2 border border-black/[0.07] px-3 text-sm text-[#4f4856]">
                     <PencilRuler className="h-4 w-4 text-[#A855F7]" />
                     Editable
                   </span>
                 )}
-                {product.isLayered && (
+                {isInCurrentCollection && product.isLayered && (
                   <span className="inline-flex min-h-10 items-center gap-2 border border-black/[0.07] px-3 text-sm text-[#4f4856]">
                     <Layers3 className="h-4 w-4 text-[#A855F7]" />
                     Layered
@@ -208,24 +213,33 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                 )}
               </div>
 
-              <div className="mt-8 flex flex-wrap items-end gap-3 border-y border-black/[0.065] py-6">
-                <strong className="text-5xl font-semibold tracking-[-0.04em] text-[#A855F7]">${product.price.toFixed(2)}</strong>
-                <span className="pb-1.5 text-sm uppercase tracking-[0.12em] text-[#8d8693]">USD</span>
-                {product.originalPrice && (
-                  <span className="pb-1.5 text-lg text-[#99929f] line-through">${product.originalPrice.toFixed(2)}</span>
-                )}
-              </div>
-
-              <Link
-                href={`/checkout?product=${encodeURIComponent(product.slug)}`}
-                className="group mt-7 inline-flex min-h-14 w-full items-center justify-center gap-3 bg-[#A855F7] px-6 py-4 text-base font-medium text-white shadow-[0_18px_42px_-20px_rgba(168,85,247,0.85)] transition-transform hover:-translate-y-0.5"
-              >
-                Buy PSD
-                <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-              <p className="mt-3 text-center text-xs leading-relaxed text-[#8d8693]">
-                Opens the checkout prototype. No payment will be processed.
-              </p>
+              {isInCurrentCollection ? (
+                <>
+                  <div className="mt-8 border-y border-black/[0.065] py-6">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A855F7]">Included in the current collection</p>
+                    <p className="mt-2 text-base leading-relaxed text-[#655e6c]">
+                      This design is available as part of the Complete PSD Collection, not as an individual purchase.
+                    </p>
+                  </div>
+                  <Link
+                    href={`/checkout?bundle=${encodeURIComponent(completePsdCollection.slug)}`}
+                    className="group mt-7 inline-flex min-h-14 w-full items-center justify-center gap-3 bg-[#A855F7] px-6 py-4 text-base font-medium text-white shadow-[0_18px_42px_-20px_rgba(168,85,247,0.85)] transition-transform hover:-translate-y-0.5"
+                  >
+                    Get Complete Collection
+                    <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                  <p className="mt-3 text-center text-xs leading-relaxed text-[#8d8693]">
+                    Opens the bundle checkout prototype. No payment will be processed.
+                  </p>
+                </>
+              ) : (
+                <div className="mt-8 border-y border-black/[0.065] py-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A855F7]">Source review in progress</p>
+                  <p className="mt-2 text-base leading-relaxed text-[#655e6c]">
+                    This preview remains available, but its complete editable carousel source is still being reviewed and is not included in the current paid collection.
+                  </p>
+                </div>
+              )}
 
               <div className="mt-8">
                 <h2 className="text-xl font-semibold tracking-tight">Product specifications</h2>
@@ -249,10 +263,10 @@ const ProductDetailPage = ({ product }: ProductDetailPageProps) => {
                   <span className="flex h-11 w-11 items-center justify-center bg-[#A855F7]/10 text-[#A855F7]">
                     <Images className="h-5 w-5" />
                   </span>
-                  <h2 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">What&apos;s Included</h2>
+                  <h2 className="text-3xl font-semibold tracking-[-0.03em] md:text-4xl">{isInCurrentCollection ? 'What\'s Included' : 'Current Status'}</h2>
                 </div>
                 <ul className="mt-8 space-y-4">
-                  {product.includedFeatures.map((feature) => (
+                  {displayedFeatures.map((feature) => (
                     <li key={feature} className="flex items-start gap-3 text-base text-[#5f5866]">
                       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#A855F7] text-white">
                         <Check className="h-3.5 w-3.5" strokeWidth={2.5} />

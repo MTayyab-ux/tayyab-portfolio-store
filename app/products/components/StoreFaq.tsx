@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Minus, Plus } from 'lucide-react';
-import { storeFaqItems, type StoreFaqItem } from '../data/faq';
+import { publicStoreFaqItems, type StoreFaqItem } from '../data/faq';
 
 type FaqItemProps = {
   item: StoreFaqItem;
@@ -61,12 +61,12 @@ const FaqItem = ({ item, isOpen, onToggle }: FaqItemProps) => {
 };
 
 const faqColumns = [
-  storeFaqItems.filter((_, index) => index % 2 === 0),
-  storeFaqItems.filter((_, index) => index % 2 === 1),
+  publicStoreFaqItems.filter((_, index) => index % 2 === 0),
+  publicStoreFaqItems.filter((_, index) => index % 2 === 1),
 ];
 
 const StoreFaq = () => {
-  const [openItem, setOpenItem] = useState<string | null>(storeFaqItems[0]?.id ?? null);
+  const [openItem, setOpenItem] = useState<string | null>(publicStoreFaqItems[0]?.id ?? null);
 
   return (
     <section id="store-faq" className="relative scroll-mt-16 overflow-hidden bg-white px-6 pb-20 pt-4 md:px-12 md:pb-28 md:pt-8">
@@ -85,7 +85,7 @@ const StoreFaq = () => {
             <span className="block text-[#A855F7]">Questions</span>
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#716979] md:text-lg">
-            Clear answers about the current PSD collection and the upcoming Framer categories.
+            Clear answers about the PSD designs included in the current complete collection.
           </p>
         </motion.div>
 

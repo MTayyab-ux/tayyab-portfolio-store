@@ -1,51 +1,188 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { FileType2, Layers3, Maximize2, Palette, PanelsTopLeft, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
-const benefits = [
-  { icon: Layers3, title: 'Fully Editable', detail: 'Flexible PSD layouts' },
-  { icon: PanelsTopLeft, title: 'Organized Layers', detail: 'Built for quick edits' },
-  { icon: Palette, title: 'Creator Focused', detail: 'Made for real workflows' },
-  { icon: Maximize2, title: 'High Resolution', detail: 'Crisp visual output' },
-  { icon: FileType2, title: 'PSD Format', detail: 'Photoshop-ready assets' },
-  { icon: Sparkles, title: 'More Is Coming', detail: 'New categories planned' },
-];
+const marqueeItems = [
+  'Available for select projects',
+  'Need a designer?',
+  'Let\'s build something that stands out',
+  'UI/UX · Branding · Social Media Design',
+  'Have a project in mind?',
+] as const;
 
-const TrustStrip = () => {
+const MarqueeGroup = ({ duplicate = false }: { duplicate?: boolean }) => (
+  <div className="marquee-group" aria-hidden={duplicate || undefined}>
+    {marqueeItems.map((item) => (
+      <span key={item} className="marquee-item">
+        <span>{item}</span>
+        <span className="marquee-dot" aria-hidden="true" />
+      </span>
+    ))}
+    {duplicate ? (
+      <span className="marquee-cta-copy">
+        Let&apos;s talk
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <span className="marquee-dot" aria-hidden="true" />
+      </span>
+    ) : (
+      <a href="#contact" className="marquee-cta">
+        Let&apos;s talk
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        <span className="marquee-dot" aria-hidden="true" />
+      </a>
+    )}
+  </div>
+);
+
+const HireMeMarquee = () => {
   return (
-    <section aria-label="Product benefits" className="relative z-50 -mt-20 px-4 md:-mt-24 md:px-8">
-      <motion.div
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.45 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto grid max-w-[1380px] grid-cols-2 gap-x-3 gap-y-5 rounded-[18px] border border-black/[0.065] bg-white/[0.97] px-5 py-5 shadow-[0_25px_55px_-33px_rgba(13,2,25,0.48)] backdrop-blur-xl sm:grid-cols-3 md:px-7 lg:grid-cols-6 lg:gap-2 lg:px-7 lg:py-6"
-      >
-        {benefits.map((benefit, index) => {
-          const Icon = benefit.icon;
-          return (
-            <motion.div
-              key={benefit.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.55, delay: 0.08 * index, ease: [0.16, 1, 0.3, 1] }}
-              className="flex min-w-0 items-start gap-2.5 lg:justify-center"
-            >
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-[#A855F7]/10 text-[#9333ea]">
-                <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-              </span>
-              <span className="min-w-0">
-                <strong className="block text-[13px] font-semibold leading-tight text-[#130321]">{benefit.title}</strong>
-                <span className="mt-1 block text-[11px] leading-tight text-[#7a7382]">{benefit.detail}</span>
-              </span>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+    <section data-products-hire-marquee aria-label="Freelance availability" className="relative z-50 -mt-[58px] pb-7 md:-mt-[70px] md:pb-9">
+      <div className="marquee-shell relative overflow-hidden border-y border-white/10 bg-[linear-gradient(90deg,#0d0219_0%,#241033_48%,#130321_100%)] py-3.5 text-white shadow-[0_18px_42px_-30px_rgba(13,2,25,0.8)] md:py-4">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#0d0219] to-transparent sm:w-20" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#130321] to-transparent sm:w-20" />
+
+        <div className="marquee-moving overflow-hidden">
+          <div className="marquee-track">
+            <MarqueeGroup />
+            <MarqueeGroup duplicate />
+          </div>
+        </div>
+
+        <div className="marquee-static px-5 text-center">
+          <span>Available for select projects</span>
+          <span className="marquee-dot" aria-hidden="true" />
+          <a href="#contact" className="marquee-cta">
+            Need a designer? Let&apos;s talk
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <style jsx global>{`
+        [data-products-hire-marquee] .marquee-track {
+          display: flex;
+          width: max-content;
+          will-change: transform;
+          animation: products-hire-marquee 42s linear infinite;
+        }
+
+        [data-products-hire-marquee] .marquee-shell:hover .marquee-track {
+          animation-play-state: paused;
+        }
+
+        [data-products-hire-marquee] .marquee-group {
+          display: flex;
+          flex-shrink: 0;
+          align-items: center;
+        }
+
+        [data-products-hire-marquee] .marquee-item,
+        [data-products-hire-marquee] .marquee-cta,
+        [data-products-hire-marquee] .marquee-cta-copy {
+          display: inline-flex;
+          flex-shrink: 0;
+          align-items: center;
+          gap: 0.7rem;
+          white-space: nowrap;
+          padding-left: 0.9rem;
+          color: rgba(255, 255, 255, 0.76);
+          font-size: 0.76rem;
+          font-weight: 500;
+          letter-spacing: 0.105em;
+          line-height: 1;
+          text-transform: uppercase;
+        }
+
+        [data-products-hire-marquee] .marquee-cta {
+          color: #d8b4fe;
+          cursor: pointer;
+          transition: color 180ms ease;
+        }
+
+        [data-products-hire-marquee] .marquee-cta:hover,
+        [data-products-hire-marquee] .marquee-cta:focus-visible {
+          color: #ffffff;
+        }
+
+        [data-products-hire-marquee] .marquee-cta:focus-visible {
+          border-radius: 2px;
+          outline: 2px solid #c084fc;
+          outline-offset: 4px;
+        }
+
+        [data-products-hire-marquee] .marquee-dot {
+          display: inline-block;
+          width: 0.28rem;
+          height: 0.28rem;
+          flex: 0 0 auto;
+          border-radius: 999px;
+          background: #a855f7;
+          box-shadow: 0 0 10px rgba(168, 85, 247, 0.65);
+        }
+
+        [data-products-hire-marquee] .marquee-static {
+          display: none;
+          min-height: 1.25rem;
+          align-items: center;
+          justify-content: center;
+          gap: 0.75rem;
+          color: rgba(255, 255, 255, 0.78);
+          font-size: 0.75rem;
+          font-weight: 500;
+          letter-spacing: 0.08em;
+          line-height: 1.45;
+          text-transform: uppercase;
+        }
+
+        @keyframes products-hire-marquee {
+          from {
+            transform: translate3d(0, 0, 0);
+          }
+          to {
+            transform: translate3d(-50%, 0, 0);
+          }
+        }
+
+        @media (min-width: 768px) {
+          [data-products-hire-marquee] .marquee-item,
+          [data-products-hire-marquee] .marquee-cta,
+          [data-products-hire-marquee] .marquee-cta-copy {
+            gap: 0.9rem;
+            padding-left: 1.25rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+          }
+
+          [data-products-hire-marquee] .marquee-dot {
+            width: 0.32rem;
+            height: 0.32rem;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          [data-products-hire-marquee] .marquee-moving {
+            display: none;
+          }
+
+          [data-products-hire-marquee] .marquee-static {
+            display: flex;
+          }
+        }
+
+        @media (max-width: 520px) and (prefers-reduced-motion: reduce) {
+          [data-products-hire-marquee] .marquee-static > span:first-child,
+          [data-products-hire-marquee] .marquee-static > .marquee-dot {
+            display: none;
+          }
+
+          [data-products-hire-marquee] .marquee-static .marquee-cta {
+            white-space: normal;
+            padding-left: 0;
+          }
+        }
+      `}</style>
     </section>
   );
 };
 
-export default TrustStrip;
+export default HireMeMarquee;

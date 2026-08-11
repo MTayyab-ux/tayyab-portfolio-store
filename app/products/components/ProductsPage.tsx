@@ -1,10 +1,11 @@
 'use client';
 
+import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Contact from '@/components/Contact';
+import type { PsdCategoryFilter, PsdProductWithGallery } from '../types';
 import CategoryNavigation from './CategoryNavigation';
 import ComparisonAndBenefits from './ComparisonAndBenefits';
-import FramerComingSoon from './FramerComingSoon';
 import FeaturedBundle from './FeaturedBundle';
 import PsdProductGrid from './PsdProductGrid';
 import ProductsHero from './ProductsHero';
@@ -12,18 +13,23 @@ import StoreFaq from './StoreFaq';
 import StoreFinalCta from './StoreFinalCta';
 import TrustStrip from './TrustStrip';
 
-const ProductsPage = () => {
+type ProductsPageProps = {
+  products: PsdProductWithGallery[];
+};
+
+const ProductsPage = ({ products }: ProductsPageProps) => {
+  const [activeCategory, setActiveCategory] = useState<PsdCategoryFilter>('all');
+
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-[#130321] selection:bg-[#A855F7]/20 selection:text-[#130321]">
       <Navbar />
       <main>
         <ProductsHero />
         <TrustStrip />
-        <CategoryNavigation />
         <FeaturedBundle />
-        <PsdProductGrid />
+        <CategoryNavigation activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
+        <PsdProductGrid activeCategory={activeCategory} products={products} />
         <ComparisonAndBenefits />
-        <FramerComingSoon />
         <StoreFaq />
         <StoreFinalCta />
       </main>

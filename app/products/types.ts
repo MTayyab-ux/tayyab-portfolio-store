@@ -18,6 +18,8 @@ export type PsdCategoryOption = {
 
 export type PsdPublicationStatus = 'published' | 'draft';
 
+export type PsdAssetReadiness = 'complete-carousel' | 'cover-only' | 'needs-review';
+
 export type PsdProduct = {
   title: string;
   slug: string;
@@ -26,6 +28,9 @@ export type PsdProduct = {
   category: PsdCategory;
   visualSeries?: string;
   publicationStatus: PsdPublicationStatus;
+  assetReadiness: PsdAssetReadiness;
+  includedInCollection: boolean;
+  previewPosition?: string;
   price: number;
   originalPrice?: number;
   shortDescription: string;

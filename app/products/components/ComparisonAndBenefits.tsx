@@ -3,25 +3,36 @@
 import { motion } from 'framer-motion';
 import {
   BadgeCheck,
-  Check,
   Clock3,
+  Images,
   Layers3,
   PencilRuler,
   Sparkles,
   Target,
-  X,
 } from 'lucide-react';
-import { completeCollectionPrice, psdProducts } from '../data/products';
+import { collectionPsdProducts, completePsdCollection } from '../data/products';
 
-const comparisonRows = [
-  { feature: 'Number of designs', single: '1 PSD', bundle: `${psdProducts.length} PSDs` },
-  { feature: 'Fully editable', single: true, bundle: true },
-  { feature: 'Organized layers', single: true, bundle: true },
-  { feature: 'Reusable layouts', single: true, bundle: true },
-  { feature: 'Source PSD included', single: true, bundle: true },
-  { feature: 'Every current design', single: false, bundle: true },
-  { feature: 'Future additions', single: false, bundle: 'Not included' },
-  { feature: 'Price', single: '$4.99', bundle: `$${completeCollectionPrice.toFixed(2)}` },
+const collectionContents = [
+  {
+    icon: BadgeCheck,
+    title: 'Complete PSD Collection',
+    description: `${collectionPsdProducts.length} PSD designs in the current collection.`,
+  },
+  {
+    icon: Layers3,
+    title: 'Editable Layered Files',
+    description: 'Editable Photoshop files organized as one focused design collection.',
+  },
+  {
+    icon: PencilRuler,
+    title: 'Flexible Starting Points',
+    description: 'Adapt the type, imagery, colors, and message to suit your own creator content.',
+  },
+  {
+    icon: Images,
+    title: 'Complete Preview Galleries',
+    description: 'Open any included design to review all available preview slides before choosing the collection.',
+  },
 ];
 
 const creatorBenefits = [
@@ -43,29 +54,9 @@ const creatorBenefits = [
   {
     icon: Target,
     title: 'Built for Attention',
-    description: 'Create clearer visual hierarchy for launches, announcements, resources, and campaigns.',
+    description: 'Create clearer visual hierarchy for educational content, resources, ideas, and announcements.',
   },
 ];
-
-const ComparisonValue = ({ value, emphasized = false }: { value: boolean | string; emphasized?: boolean }) => {
-  if (typeof value === 'boolean') {
-    return value ? (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
-        <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-      </span>
-    ) : (
-      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/[0.055] text-white/30">
-        <X className="h-3.5 w-3.5" />
-      </span>
-    );
-  }
-
-  return (
-    <span className={emphasized ? 'font-semibold text-[#d8b4fe]' : 'text-white/70'}>
-      {value}
-    </span>
-  );
-};
 
 const ComparisonAndBenefits = () => {
   return (
@@ -87,38 +78,36 @@ const ComparisonAndBenefits = () => {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#c084fc]">Choose your fit</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#c084fc]">One focused collection</p>
           <h2 className="text-[clamp(2.45rem,5.2vw,5rem)] font-semibold leading-[0.91] tracking-[-0.045em]">
-            Single PSD
-            <span className="block text-[#A855F7]">
-              vs Complete <span className="block sm:inline">Bundle</span>
-            </span>
+            What You Get
+            <span className="block text-[#A855F7]">In the Collection</span>
           </h2>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/55">
-            Pick one design for a focused need, or choose the discounted bundle for every PSD currently in the collection.
+            One bundle containing all {completePsdCollection.productCount} PSD designs shown in the public collection grid.
           </p>
 
-          <div className="mt-8 overflow-x-auto rounded-[5px] border border-white/10 bg-white/[0.035] shadow-[0_30px_70px_-45px_rgba(0,0,0,0.8)] [scrollbar-width:thin] [scrollbar-color:#A855F7_transparent]">
-            <div className="min-w-[580px]">
-              <div className="grid grid-cols-[1.45fr_0.75fr_0.95fr] border-b border-white/10 bg-white/[0.05] px-5 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-white/45">
-                <span>Features</span>
-                <span>Single PSD</span>
-                <span className="text-[#d8b4fe]">Complete bundle</span>
-              </div>
-              {comparisonRows.map((row, index) => (
-                <div
-                  key={row.feature}
-                  className={`grid grid-cols-[1.45fr_0.75fr_0.95fr] items-center px-5 py-3 text-sm ${index !== comparisonRows.length - 1 ? 'border-b border-white/[0.065]' : ''}`}
+          <div className="mt-8 grid gap-px overflow-hidden rounded-[5px] border border-white/10 bg-white/10 sm:grid-cols-2">
+            {collectionContents.map((item, index) => {
+              const Icon = item.icon;
+              return (
+                <motion.article
+                  key={item.title}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.65, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                  className="bg-[#16071f]/95 p-6 md:p-7"
                 >
-                  <span className="text-white/65">{row.feature}</span>
-                  <ComparisonValue value={row.single} />
-                  <ComparisonValue value={row.bundle} emphasized />
-                </div>
-              ))}
-            </div>
+                  <Icon className="h-5 w-5 text-[#c084fc]" strokeWidth={1.7} />
+                  <h3 className="mt-5 text-xl font-semibold tracking-tight">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/48">{item.description}</p>
+                </motion.article>
+              );
+            })}
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-white/35">
-            The Complete Bundle includes the collection available at purchase time. Later releases are separate.
+          <p className="mt-4 border-l-2 border-[#A855F7] pl-4 text-sm leading-relaxed text-white/45">
+            {completePsdCollection.collectionNote}
           </p>
         </motion.div>
 
@@ -136,7 +125,7 @@ const ComparisonAndBenefits = () => {
             </div>
             <h2 className="text-[clamp(2.55rem,5.2vw,5rem)] font-semibold leading-[0.91] tracking-[-0.045em]">
               Why Creators Choose
-              <span className="block text-[#A855F7]">These Assets</span>
+              <span className="block text-[#A855F7]">This Collection</span>
             </h2>
           </div>
 
@@ -164,7 +153,7 @@ const ComparisonAndBenefits = () => {
 
           <div className="mt-7 flex items-center gap-3 border-l-2 border-[#A855F7] pl-4 text-sm text-white/48">
             <Layers3 className="h-5 w-5 shrink-0 text-[#c084fc]" />
-            Every current asset is designed as an editable, layered Photoshop resource.
+            The collection represents the designs available at purchase time; future additions are not automatically included.
           </div>
         </motion.div>
       </div>

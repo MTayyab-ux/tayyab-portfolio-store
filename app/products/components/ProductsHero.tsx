@@ -79,7 +79,7 @@ const ProductsHero = () => {
             className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.19em] text-[#352842] md:text-xs"
           >
             <span className="h-2 w-2 rounded-full bg-[#A855F7] shadow-[0_0_14px_rgba(168,85,247,0.8)]" />
-            Digital design assets
+            Premium carousel PSD library
           </motion.div>
 
           <motion.h1
@@ -98,7 +98,7 @@ const ProductsHero = () => {
             transition={{ duration: 0.75, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto mt-7 max-w-[560px] text-base font-normal leading-relaxed text-[#646e82] md:text-lg lg:mx-0"
           >
-            Premium editable PSD resources for social media, branding, and content creation. Built to help your next idea move faster and look sharper.
+            Premium editable carousel PSDs for design education, creator content, useful resources, and AI-led ideas. Built to help your next post move faster and look sharper.
           </motion.p>
 
           <motion.div
@@ -108,22 +108,22 @@ const ProductsHero = () => {
             className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start"
           >
             <motion.a
-              href="#product-categories"
+              href="#psd-products"
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               className="group relative inline-flex min-h-12 items-center justify-center gap-3 overflow-hidden px-6 py-3 text-base font-medium text-white shadow-[0_16px_35px_-16px_rgba(109,40,217,0.85)]"
               style={{ background: 'linear-gradient(161deg, #6d28d9 0%, #130321 52%, #6d28d9 100%)' }}
             >
-              Browse PSDs
+              Explore the Collection
               <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </motion.a>
             <motion.a
-              href="#product-categories"
+              href="#complete-collection"
               whileHover={{ y: -2, boxShadow: '0 16px 36px -22px rgba(19,3,33,0.6)' }}
               whileTap={{ scale: 0.98 }}
               className="group inline-flex min-h-12 items-center justify-center gap-3 border border-black/8 bg-white px-6 py-3 text-base font-medium text-[#130321] shadow-[0_9px_24px_-18px_rgba(19,3,33,0.55)]"
             >
-              View Current Collection
+              Get Complete Collection
               <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
             </motion.a>
           </motion.div>
@@ -158,8 +158,8 @@ const ProductsHero = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 -z-10 h-[24%] w-full bg-[radial-gradient(91%_104%_at_6.7%_3.4%,#352842_0%,#0D0219_100%)] [clip-path:polygon(0_74%,100%_0,100%_100%,0_100%)]" />
-      <div className="absolute bottom-[5%] left-[-5%] -z-10 h-14 w-[112%] rotate-[-4deg] bg-[#A855F7]/10 blur-2xl" />
+      <div className="absolute bottom-0 left-0 -z-10 h-[22%] w-full bg-[radial-gradient(91%_104%_at_6.7%_3.4%,#352842_0%,#0D0219_100%)] [clip-path:polygon(0_72%,100%_7%,100%_100%,0_100%)]" />
+      <div className="absolute bottom-[3%] left-[-5%] -z-10 h-12 w-[112%] rotate-[-3deg] bg-[#A855F7]/9 blur-2xl" />
     </section>
   );
 };

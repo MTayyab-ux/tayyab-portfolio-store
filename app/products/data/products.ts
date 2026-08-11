@@ -2,12 +2,15 @@ import type {
   PsdCategory,
   PsdCategoryOption,
   PsdCollectionBundle,
+  PsdAssetReadiness,
   PsdProduct,
   PsdPublicationStatus,
 } from '../types';
 
-type ProductMetadata = Omit<PsdProduct, 'previewImage' | 'publicationStatus'> & {
+type ProductMetadata = Omit<PsdProduct, 'previewImage' | 'publicationStatus' | 'assetReadiness' | 'includedInCollection'> & {
   publicationStatus?: PsdPublicationStatus;
+  assetReadiness?: PsdAssetReadiness;
+  includedInCollection?: boolean;
 };
 
 const getGalleryImageUrl = (folder: string, filename: string) =>
@@ -16,6 +19,8 @@ const getGalleryImageUrl = (folder: string, filename: string) =>
 const defineProduct = (product: ProductMetadata): PsdProduct => ({
   ...product,
   publicationStatus: product.publicationStatus ?? 'published',
+  assetReadiness: product.assetReadiness ?? 'needs-review',
+  includedInCollection: product.includedInCollection ?? false,
   previewImage: getGalleryImageUrl(product.gallery.folder, product.gallery.coverFilename),
 });
 
@@ -31,9 +36,11 @@ const yellowProducts: PsdProduct[] = [
   defineProduct({
     title: 'Psychology of Good Design',
     slug: 'psychology-of-good-design',
-    gallery: { folder: 'psychology-of-good-design', coverFilename: 'psychology.jpg' },
+    gallery: { folder: 'Yellow-Posts/psychology-of-good-design', coverFilename: 'psychology.jpg' },
     category: 'Design Education',
     visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     price: 4.99,
     shortDescription: 'A bold editorial PSD exploring the psychology behind effective design, with layered typography and visual elements.',
     fullDescription: 'Explore the thinking behind effective visual communication with an expressive, editorial Photoshop composition. The layered layout is designed for creator-led social posts, design education, and bold content storytelling.',
@@ -51,9 +58,11 @@ const yellowProducts: PsdProduct[] = [
   defineProduct({
     title: 'Creative Textures Poster',
     slug: 'creative-textures-poster',
-    gallery: { folder: 'textures-by-baki-hanma', coverFilename: 'textures.jpg' },
+    gallery: { folder: 'Yellow-Posts/textures-by-baki-hanma', coverFilename: 'textures.jpg' },
     category: 'Design Education',
     visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     price: 4.99,
     shortDescription: 'A high-impact PSD poster combining expressive typography, rich textures, and dramatic visual composition.',
     fullDescription: 'Build attention-grabbing creative content with a textured, typography-led poster composition. The editable PSD gives creators a strong visual foundation for social campaigns, announcements, and experimental design work.',
@@ -71,9 +80,11 @@ const yellowProducts: PsdProduct[] = [
   defineProduct({
     title: 'ChatGPT Brand Concept',
     slug: 'chatgpt-brand-concept',
-    gallery: { folder: 'gpt-brand', coverFilename: 'gpt-brand.jpg' },
+    gallery: { folder: 'Yellow-Posts/gpt-brand', coverFilename: 'gpt-brand.jpg' },
     category: 'AI & Prompts',
     visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     price: 4.99,
     shortDescription: 'A creative AI-themed PSD designed for bold social media storytelling, branding concepts, and engaging content.',
     fullDescription: 'Present AI, technology, and creative strategy ideas through a cinematic brand-led composition. This editable PSD is structured for visually confident social storytelling and creator-focused concept posts.',
@@ -91,9 +102,11 @@ const yellowProducts: PsdProduct[] = [
   defineProduct({
     title: 'Carousel Design Poster',
     slug: 'carousel-design-poster',
-    gallery: { folder: 'how-to-make-carousel', coverFilename: 'carousel.jpg' },
+    gallery: { folder: 'Yellow-Posts/how-to-make-carousel', coverFilename: 'carousel.jpg' },
     category: 'Creator Content',
     visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     price: 4.99,
     shortDescription: 'A striking PSD artwork built around bold typography and dramatic imagery for design-focused social content.',
     fullDescription: 'Introduce carousel-design ideas through a dramatic, editorial social composition. The layered PSD is built to help creators adapt the headline, imagery, colors, and supporting content to their own message.',
@@ -111,9 +124,11 @@ const yellowProducts: PsdProduct[] = [
   defineProduct({
     title: 'Algorithm Social Media Poster',
     slug: 'algorithm-social-media-poster',
-    gallery: { folder: 'Algorithm', coverFilename: 'algorithm.jpg' },
+    gallery: { folder: 'Yellow-Posts/Algorithm', coverFilename: 'algorithm.jpg' },
     category: 'Design Education',
     visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     price: 4.99,
     shortDescription: 'A visually engaging PSD exploring social media algorithms through retro-inspired imagery and bold typography.',
     fullDescription: 'Turn an abstract social-media topic into an engaging visual story with a retro-inspired editorial layout. Its organized PSD structure supports quick content, type, image, and color changes.',
@@ -131,9 +146,11 @@ const yellowProducts: PsdProduct[] = [
   defineProduct({
     title: 'Free Fonts Resource Post',
     slug: 'free-fonts-resource-post',
-    gallery: { folder: 'sites-for-fonts', coverFilename: 'fonts.jpg' },
+    gallery: { folder: 'Yellow-Posts/sites-for-fonts', coverFilename: 'fonts.jpg' },
     category: 'Resources & Tools',
     visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     price: 4.99,
     shortDescription: 'An editable resource-style PSD for sharing font collections, design resources, recommendations, and creative tips.',
     fullDescription: 'Share font recommendations, design resources, and creator tips with a clear resource-led composition. The editable Photoshop layout makes it easy to replace the featured content while keeping a strong visual hierarchy.',
@@ -148,6 +165,50 @@ const yellowProducts: PsdProduct[] = [
     isLayered: true,
     includedFeatures: ['One editable PSD design', 'Layered resource layout', 'Editable recommendations and type', 'Replaceable imagery and colors'],
   }),
+  defineProduct({
+    title: 'Why Your Posts Flopped',
+    slug: 'flopped-posts',
+    gallery: { folder: 'Yellow-Posts/flopped-posts', coverFilename: 'flopped-posts.jpg' },
+    category: 'Design Education',
+    visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
+    price: 4.99,
+    shortDescription: 'An editorial carousel exploring common reasons social posts underperform and how creators can improve them.',
+    fullDescription: 'Explore why social posts can underperform through a bold, educational carousel designed for creator-led content. Its editable Photoshop structure supports flexible typography, imagery, colors, and messaging.',
+    badge: 'PSD',
+    fileFormat: 'PSD',
+    dimensions: 'To be confirmed',
+    resolution: 'To be confirmed',
+    colorMode: 'To be confirmed',
+    software: 'Adobe Photoshop',
+    fileSize: 'To be confirmed',
+    isEditable: true,
+    isLayered: true,
+    includedFeatures: ['Editable carousel PSD files', 'Organized, layered composition', 'Editable typography and visual elements', 'Replaceable imagery and flexible colors'],
+  }),
+  defineProduct({
+    title: 'Food Logo Design',
+    slug: 'food-logo',
+    gallery: { folder: 'Yellow-Posts/food-logo', coverFilename: 'food-logo.jpg' },
+    category: 'Creator Content',
+    visualSeries: 'earth',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
+    price: 4.99,
+    shortDescription: 'A polished food-brand carousel presenting a logo concept through an expressive visual story.',
+    fullDescription: 'Present a food-logo concept through an image-led carousel with a clear visual hierarchy. The editable Photoshop files provide a flexible foundation for adapting the type, imagery, colors, and brand presentation.',
+    badge: 'PSD',
+    fileFormat: 'PSD',
+    dimensions: 'To be confirmed',
+    resolution: 'To be confirmed',
+    colorMode: 'To be confirmed',
+    software: 'Adobe Photoshop',
+    fileSize: 'To be confirmed',
+    isEditable: true,
+    isLayered: true,
+    includedFeatures: ['Editable carousel PSD files', 'Organized, layered composition', 'Editable brand presentation', 'Replaceable imagery and flexible colors'],
+  }),
 ];
 
 type GreenProductSeed = {
@@ -158,6 +219,8 @@ type GreenProductSeed = {
   category: PsdCategory;
   visualSeries: 'green-dark' | 'green-light';
   publicationStatus?: PsdPublicationStatus;
+  assetReadiness?: PsdAssetReadiness;
+  includedInCollection?: boolean;
   shortDescription: string;
 };
 
@@ -169,6 +232,8 @@ const defineGreenProduct = (product: GreenProductSeed): PsdProduct =>
     category: product.category,
     visualSeries: product.visualSeries,
     publicationStatus: product.publicationStatus,
+    assetReadiness: product.assetReadiness,
+    includedInCollection: product.includedInCollection ?? true,
     price: 4.99,
     shortDescription: product.shortDescription,
     fullDescription: `${product.shortDescription} The editable Photoshop composition is designed as a flexible starting point for creator-led social content.`,
@@ -197,7 +262,6 @@ const greenProducts: PsdProduct[] = [
     coverFilename: '1k-followers.jpg',
     category: 'Creator Content',
     visualSeries: 'green-dark',
-    publicationStatus: 'draft',
     shortDescription: 'A bold milestone post for celebrating a creator community reaching one thousand followers.',
   }),
   defineGreenProduct({
@@ -207,7 +271,6 @@ const greenProducts: PsdProduct[] = [
     coverFilename: '2k-followers.jpg',
     category: 'Creator Content',
     visualSeries: 'green-dark',
-    publicationStatus: 'draft',
     shortDescription: 'An expressive social post for celebrating a two-thousand-follower creator milestone.',
   }),
   defineGreenProduct({
@@ -226,7 +289,6 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'bloom-effect.jpg',
     category: 'Design Education',
     visualSeries: 'green-dark',
-    publicationStatus: 'draft',
     shortDescription: 'A story-format Photoshop design introducing a dramatic bloom-effect treatment.',
   }),
   defineGreenProduct({
@@ -272,7 +334,6 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'open-for-collaboration.jpg',
     category: 'Creator Content',
     visualSeries: 'green-dark',
-    publicationStatus: 'draft',
     shortDescription: 'A polished announcement post for designers and creators who are open to new collaborations.',
   }),
   defineGreenProduct({
@@ -282,7 +343,6 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'open-to-work.jpg',
     category: 'Creator Content',
     visualSeries: 'green-dark',
-    publicationStatus: 'draft',
     shortDescription: 'A bold professional announcement post for showcasing availability for new creative work.',
   }),
   defineGreenProduct({
@@ -346,7 +406,6 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'see-digital-posts.jpg',
     category: 'Creator Content',
     visualSeries: 'green-dark',
-    publicationStatus: 'draft',
     shortDescription: 'A portfolio-focused post for presenting digital design skills in a confident visual format.',
   }),
   defineGreenProduct({
@@ -401,7 +460,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: '3d-elements.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
-    publicationStatus: 'draft',
+    assetReadiness: 'complete-carousel',
     shortDescription: 'A light editorial carousel for sharing useful sources of 3D elements with designers.',
   }),
   defineGreenProduct({
@@ -411,7 +470,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'behance.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
-    publicationStatus: 'draft',
+    assetReadiness: 'cover-only',
     shortDescription: 'A resource carousel presenting alternative platforms for creative discovery and inspiration.',
   }),
   defineGreenProduct({
@@ -421,7 +480,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'bold-fonts.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
-    publicationStatus: 'draft',
+    assetReadiness: 'complete-carousel',
     shortDescription: 'A curated typography carousel showcasing bold font choices for attention-grabbing design.',
   }),
   defineGreenProduct({
@@ -431,7 +490,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'design-tools.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
-    publicationStatus: 'draft',
+    assetReadiness: 'cover-only',
     shortDescription: 'A practical resource carousel introducing useful tools for a modern design workflow.',
   }),
   defineGreenProduct({
@@ -441,7 +500,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'elements-on-freepik.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
-    publicationStatus: 'draft',
+    assetReadiness: 'complete-carousel',
     shortDescription: 'A searchable keyword guide for finding useful design elements on Freepik.',
   }),
   defineGreenProduct({
@@ -451,7 +510,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'freepik-terms.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
-    publicationStatus: 'draft',
+    assetReadiness: 'cover-only',
     shortDescription: 'A resource carousel sharing practical search terms for discovering imagery on Freepik.',
   }),
   defineGreenProduct({
@@ -461,6 +520,8 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'principal-of-designing-2.jpg',
     category: 'Design Education',
     visualSeries: 'green-light',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     shortDescription: 'An educational carousel continuing a visual introduction to essential graphic-design principles.',
   }),
   defineGreenProduct({
@@ -470,6 +531,7 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'prompts-lite-collab.jpg',
     category: 'AI & Prompts',
     visualSeries: 'green-light',
+    assetReadiness: 'needs-review',
     shortDescription: 'A clean prompt carousel for presenting creative ChatGPT image-generation ideas and examples.',
   }),
   defineGreenProduct({
@@ -479,6 +541,8 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'secret-site-light.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     shortDescription: 'A concise resource carousel introducing ArtStation as a source of creative inspiration.',
   }),
   defineGreenProduct({
@@ -488,6 +552,8 @@ const greenProducts: PsdProduct[] = [
     coverFilename: 'secret-textures.jpg',
     category: 'Resources & Tools',
     visualSeries: 'green-light',
+    assetReadiness: 'complete-carousel',
+    includedInCollection: true,
     shortDescription: 'A texture-focused carousel for sharing expressive visual resources with designers.',
   }),
 ];
@@ -495,6 +561,9 @@ const greenProducts: PsdProduct[] = [
 export const allPsdProducts: readonly PsdProduct[] = [...yellowProducts, ...greenProducts];
 export const psdProducts: PsdProduct[] = allPsdProducts.filter(
   (product) => product.publicationStatus === 'published',
+);
+export const collectionPsdProducts: PsdProduct[] = psdProducts.filter(
+  (product) => product.includedInCollection,
 );
 export const draftPsdProducts: PsdProduct[] = allPsdProducts.filter(
   (product) => product.publicationStatus === 'draft',
@@ -505,7 +574,7 @@ export const getProductBySlug = (slug: string) =>
 
 export const getProductSlugs = () => psdProducts.map((product) => product.slug);
 
-const currentCollectionValue = psdProducts.reduce(
+const currentCollectionValue = collectionPsdProducts.reduce(
   (total, product) => total + product.price,
   0,
 );
@@ -513,12 +582,12 @@ const currentCollectionValue = psdProducts.reduce(
 export const completePsdCollection: PsdCollectionBundle = {
   title: 'Complete PSD Collection',
   slug: 'complete-psd-collection',
-  previewImages: psdProducts.map((product) => product.previewImage),
-  shortDescription: 'Every PSD design currently available, grouped into one discounted collection.',
+  previewImages: collectionPsdProducts.map((product) => product.previewImage),
+  shortDescription: 'Every PSD design currently available in the store, grouped into one focused collection.',
   price: 19,
   originalPrice: currentCollectionValue,
-  productCount: psdProducts.length,
-  collectionNote: 'This bundle includes the PSD collection available at purchase time. Future additions are not included.',
+  productCount: collectionPsdProducts.length,
+  collectionNote: `This bundle includes the ${collectionPsdProducts.length} PSD designs available at purchase time. Future additions are not included.`,
 };
 
 export const getBundleBySlug = (slug: string) =>
